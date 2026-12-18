@@ -14,6 +14,26 @@ connection or authentication errors.
 
 ## Choose the operation
 
+For three or more independent searches, scrapes, search-to-scrape pipelines,
+or supported Alexandria calls, use `firecrawl_batch_create` with `ops` when
+available. Check provider terms and costs first. Keep dependent steps in
+order. When a required tool is missing, use individual calls from the start.
+
+Save the returned `job.id` as `jobId`. For asynchronous work, check that
+`firecrawl_batch_status` is available before starting. Use it to wait, then
+read small pages with `includeData` set to true. Check status before retrying
+a timed-out submission. Append work with `firecrawl_batch_run`, download
+results with `firecrawl_batch_export`, and stop queued work on request with
+`firecrawl_batch_cancel`.
+
+For existing job handles, prefer the Batch tools above. Older clients may
+offer `firecrawl_job_run`, `firecrawl_job_status`, `firecrawl_job_export`,
+and `firecrawl_job_cancel` for finishing existing work.
+
+Use `firecrawl_save_skill` only when the user requests a team skill change.
+Use `jobs_search` for job postings, `shopping_search` for products,
+and `firecrawl_research_lookup_protein` for protein lookups.
+
 - **Find sources:** `firecrawl_search` returns ranked results and relevant
   excerpts. Use `firecrawl_scrape` on a result when the answer needs more of
   the page. If the results already answer the question, no extra fetch is needed.
