@@ -1,6 +1,6 @@
 {
   "name": "firecrawl",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Search and access more data. Search the web, scrape any page into clean Markdown or structured data, and interact with live pages through hosted Firecrawl MCP.",
   "mcpServers": {
     "firecrawl": {

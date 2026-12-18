@@ -30,6 +30,11 @@ Web, developer and paper searches are billed per request; provider-only discover
 
 ## Choose the evidence route
 
+For three or more independent searches or page reads, consider
+`firecrawl_batch_create` if available. Check for `firecrawl_batch_status`
+before submitting asynchronous work. If either tool is missing, make
+individual calls. Preserve each source URL and retry only confirmed failures.
+
 Choose the method most likely to resolve the highest-impact missing fact. Retrieve, inspect the relevant passage or fields, update the answer and choose the next hop. Keep dependent hops sequential; delegate independent questions only when authorized and supported, requiring source locators and counterevidence.
 
 | Needed evidence | Method |
